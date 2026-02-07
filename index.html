@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mon site</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo">Mon site 🌐</div>
+    <div class="links">
+      <a href="#accueil">Accueil</a>
+      <a href="#apropos">À propos</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="accueil" class="card reveal" data-reveal="up">
+    <h1>Mon premier site 🌐</h1>
+    <img src="images/mont-everest.jpg" alt="Mon avatar" class="avatar">
+
+    <p id="texte">Clique sur le bouton.</p>
+    <button id="btn">Changer le texte</button>
+  </header>
+
+  <main class="card reveal" id="apropos" data-reveal="left">
+    <h2>À propos</h2>
+    <p>Je découvre le web : HTML, CSS, JavaScript.</p>
+  </main>
+
+  <section class="card reveal" id="contact" data-reveal="right">
+    <h2>Contact</h2>
+    <p>Tu peux me contacter ici :</p>
+
+    <form class="form">
+      <input type="text" placeholder="Ton nom" />
+      <input type="email" placeholder="Ton email" />
+      <textarea placeholder="Ton message"></textarea>
+      <button type="button" id="envoyer">Envoyer</button>
+    </form>
+
+    <p id="messageContact"></p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+const sections = document.querySelectorAll("header, main, section");
+const navLinks = document.querySelectorAll(".nav a");
+
+window.addEventListener("scroll", () => {
+  let current = "";
+
+  sections.forEach((section) => {
+    const sectionTop = section.offsetTop - 120;
+    if (scrollY >= sectionTop) {
+      current = section.getAttribute("id");
+    }
+  });
+
+  navLinks.forEach((link) => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === "#" + current) {
+      link.classList.add("active");
+    }
+  });
+});
+/* Base (invisible) */
+.reveal {
+  opacity: 0;
+  filter: blur(6px);
+  transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
+}
+
+/* Variantes selon data-reveal */
+.reveal[data-reveal="up"] {
+  transform: translateY(24px) scale(0.98);
+}
+
+.reveal[data-reveal="left"] {
+  transform: translateX(-28px);
+}
+
+.reveal[data-reveal="right"] {
+  transform: translateX(28px);
+}
+
+.reveal[data-reveal="zoom"] {
+  transform: scale(0.95);
+}
+
+/* Visible */
+.reveal.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0) scale(1);
+  filter: blur(0);
+}
